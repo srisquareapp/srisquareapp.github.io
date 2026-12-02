@@ -421,42 +421,37 @@ function makeCashBalancePdf(lines){
     cmds.length=0;pageNo++;
     // Thin navy top rule and compact title block.
     line(42,800,553,800,navy,4);
-    txt(58,766,21,'SRI SQUARE ACCOUNTS',navy,true);
-    txt(58,742,13,'CUSTOM CASH BALANCE REPORT',muted,true);
-    txt(58,710,12,period,muted,false);
+    txt(58,766,18,'SRI SQUARE ACCOUNTS',navy,true);
+    txt(58,744,11,'CUSTOM CASH BALANCE REPORT',muted,true);
+    txt(58,716,10,period,muted,false);
     if(pageNo===1){
       const summary=[['Opening Balance',opening],['Total Credit',credit],['Total Debit','- '+debit],['Closing Balance',closing]];
-      let sy=678;
+      let sy=684;
       summary.forEach((r,i)=>{
-        txt(62,sy,13,r[0],i===3?navy:ink,i===3);
-        right(430,sy,13,r[1],i===3?navy:ink,i===3);
+        txt(62,sy,11,r[0],i===3?navy:ink,i===3);
+        right(430,sy,11,r[1],i===3?navy:ink,i===3);
         if(i===2) line(58,sy-9,537,sy-9,navy,1.8);
         else line(58,sy-9,537,sy-9,rule,0.7);
         if(i===3) line(58,sy-12,537,sy-12,navy,1.8);
-        sy-=29;
+        sy-=27;
       });
-      y=538;
+      y=548;
     }else{
-      txt(58,682,10,'TRANSACTIONS (CONTINUED)',navy,true);
+      txt(58,682,9,'TRANSACTIONS (CONTINUED)',navy,true);
       y=656;
     }
-    txt(62,y,10,'Date',ink,true);
-    txt(142,y,10,'ID / Details',ink,true);
-    right(390,y,10,'Credit',ink,true);
-    right(456,y,10,'Debit',ink,true);
-    right(537,y,10,'Balance',ink,true);
+    txt(62,y,9,'Date',ink,true);
+    txt(142,y,9,'ID / Details',ink,true);
+    right(390,y,9,'Credit',ink,true);
+    right(456,y,9,'Debit',ink,true);
+    right(537,y,9,'Balance',ink,true);
     line(58,y-10,537,y-10,rule,1);
-    y-=30;
+    y-=28;
   };
-  const generatedAt=new Date();
-  const generatedDate=generatedAt.toLocaleDateString('en-GB',{day:'2-digit',month:'2-digit',year:'2-digit'});
-  const generatedTime=generatedAt.toLocaleTimeString('en-US',{hour:'2-digit',minute:'2-digit',hour12:true});
-  const totalPages=rows.length<=18?1:1+Math.ceil((rows.length-18)/21);
   const footer=()=>{
     line(42,38,553,38,rule,0.6);
-    txt(42,24,7.5,'https://srisquareapp.github.io/index.html',muted,false);
-    right(553,25,7.5,`${generatedDate}, ${generatedTime}`,muted,false);
-    right(553,13,7.5,`Page ${pageNo} of ${totalPages}`,muted,false);
+    txt(42,24,6.5,'https://srisquareapp.github.io/index.html',muted,false);
+    right(553,24,6.5,`Page ${pageNo} of ${Math.max(pageNo,pages.length)}`,muted,false);
   };
   pageStart();
   if(!rows.length){
@@ -465,15 +460,15 @@ function makeCashBalancePdf(lines){
   }else{
     rows.forEach((r,i)=>{
       if(y<62){footer();pages.push(cmds.join('\n'));pageStart();}
-      if(i%2===0) rect(58,y-14,479,27,[0.975,0.98,0.985]);
-      txt(62,y-5,9.5,r.date,ink,false);
+      if(i%2===0) rect(58,y-13,479,25,[0.975,0.98,0.985]);
+      txt(62,y-5,8,r.date,ink,false);
       const details=r.details.length>42?r.details.slice(0,39)+'...':r.details;
-      txt(142,y-5,9.5,details,ink,false);
-      right(390,y-5,9.5,r.cr,ink,false);
-      right(456,y-5,9.5,r.db,ink,false);
-      right(537,y-5,9.5,r.bal,ink,true);
-      line(58,y-14,537,y-14,rule,0.6);
-      y-=27;
+      txt(142,y-5,8,details,ink,false);
+      right(390,y-5,8,r.cr,ink,false);
+      right(456,y-5,8,r.db,ink,false);
+      right(537,y-5,8,r.bal,ink,true);
+      line(58,y-13,537,y-13,rule,0.6);
+      y-=25;
     });
   }
   footer();pages.push(cmds.join('\n'));
